@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+<title id="title">TrustSim-HITL pilot run metrics, seed 2026</title>
+<desc id="desc">Three small bar charts show collision rate 6 percent, 3 percent, 3 percent; unsafe step rate 4.1 percent, 2.3 percent, 2.4 percent; completion rate 94 percent, 97 percent, 97 percent across baseline, scripted safety shield and feedback-calibrated conditions, with 100 paired toy scenarios per condition.</desc>
+<defs>
+  <linearGradient id="head" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f2742"/><stop offset="1" stop-color="#164e63"/></linearGradient>
+  <style>
+    .title{font:700 34px Inter,Segoe UI,Arial,sans-serif;fill:#f8fafc}
+    .sub{font:400 18px Inter,Segoe UI,Arial,sans-serif;fill:#dbeafe}
+    .panelTitle{font:700 22px Inter,Segoe UI,Arial,sans-serif;fill:#0f172a}
+    .axis{font:500 13px Inter,Segoe UI,Arial,sans-serif;fill:#64748b}
+    .value{font:700 17px Inter,Segoe UI,Arial,sans-serif;fill:#0f172a}
+    .label{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:#334155}
+    .legend{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:#334155}
+    .foot{font:400 15px Inter,Segoe UI,Arial,sans-serif;fill:#e2e8f0}
+  </style>
+</defs>
+<rect width="1600" height="700" rx="24" fill="#f1f5f9"/>
+<rect x="0" y="0" width="1600" height="135" rx="24" fill="url(#head)"/>
+<rect x="0" y="111" width="1600" height="24" fill="url(#head)"/>
+<text x="55" y="62" class="title">Documented pilot run · seed 2026</text>
+<text x="55" y="99" class="sub">100 paired evaluation scenarios per condition · one observed run · synthetic expert-proxy feedback</text>
+
+<!-- panel 1 -->
+<rect x="45" y="170" width="480" height="405" rx="18" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="78" y="215" class="panelTitle">Collision rate</text>
+<text x="78" y="241" class="axis">Lower is better · scale 0–8%</text>
+<line x1="95" y1="475" x2="490" y2="475" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="95" y1="275" x2="95" y2="475" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="95" y1="375" x2="490" y2="375" stroke="#e2e8f0" stroke-dasharray="4 5"/>
+<text x="84" y="480" text-anchor="end" class="axis">0%</text><text x="84" y="380" text-anchor="end" class="axis">4%</text><text x="84" y="280" text-anchor="end" class="axis">8%</text>
+<rect x="145" y="325" width="70" height="150" rx="8" fill="#3b82f6"/>
+<rect x="270" y="400" width="70" height="75" rx="8" fill="#14b8a6"/>
+<rect x="395" y="400" width="70" height="75" rx="8" fill="#f59e0b"/>
+<text x="180" y="310" text-anchor="middle" class="value">6.0%</text><text x="305" y="385" text-anchor="middle" class="value">3.0%</text><text x="430" y="385" text-anchor="middle" class="value">3.0%</text>
+<text x="180" y="510" text-anchor="middle" class="label">Baseline</text><text x="305" y="510" text-anchor="middle" class="label">Shield</text><text x="430" y="510" text-anchor="middle" class="label">Calibrated</text>
+<text x="285" y="548" text-anchor="middle" class="axis">Toy-model collision events / episode count</text>
+
+<!-- panel 2 -->
+<rect x="560" y="170" width="480" height="405" rx="18" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="593" y="215" class="panelTitle">Unsafe-step rate</text>
+<text x="593" y="241" class="axis">Lower is better · scale 0–5%</text>
+<line x1="610" y1="475" x2="1005" y2="475" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="610" y1="275" x2="610" y2="475" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="610" y1="375" x2="1005" y2="375" stroke="#e2e8f0" stroke-dasharray="4 5"/>
+<text x="599" y="480" text-anchor="end" class="axis">0%</text><text x="599" y="380" text-anchor="end" class="axis">2.5%</text><text x="599" y="280" text-anchor="end" class="axis">5%</text>
+<rect x="660" y="311" width="70" height="164" rx="8" fill="#3b82f6"/>
+<rect x="785" y="383" width="70" height="92" rx="8" fill="#14b8a6"/>
+<rect x="910" y="379" width="70" height="96" rx="8" fill="#f59e0b"/>
+<text x="695" y="296" text-anchor="middle" class="value">4.1%</text><text x="820" y="368" text-anchor="middle" class="value">2.3%</text><text x="945" y="364" text-anchor="middle" class="value">2.4%</text>
+<text x="695" y="510" text-anchor="middle" class="label">Baseline</text><text x="820" y="510" text-anchor="middle" class="label">Shield</text><text x="945" y="510" text-anchor="middle" class="label">Calibrated</text>
+<text x="800" y="548" text-anchor="middle" class="axis">Steps below the modelled required-gap heuristic</text>
+
+<!-- panel 3 -->
+<rect x="1075" y="170" width="480" height="405" rx="18" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="1108" y="215" class="panelTitle">Episode completion rate</text>
+<text x="1108" y="241" class="axis">Higher is better · scale 0–100%</text>
+<line x1="1125" y1="475" x2="1520" y2="475" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="1125" y1="275" x2="1125" y2="475" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="1125" y1="375" x2="1520" y2="375" stroke="#e2e8f0" stroke-dasharray="4 5"/>
+<text x="1114" y="480" text-anchor="end" class="axis">0%</text><text x="1114" y="380" text-anchor="end" class="axis">50%</text><text x="1114" y="280" text-anchor="end" class="axis">100%</text>
+<rect x="1175" y="287" width="70" height="188" rx="8" fill="#3b82f6"/>
+<rect x="1300" y="281" width="70" height="194" rx="8" fill="#14b8a6"/>
+<rect x="1425" y="281" width="70" height="194" rx="8" fill="#f59e0b"/>
+<text x="1210" y="272" text-anchor="middle" class="value">94.0%</text><text x="1335" y="266" text-anchor="middle" class="value">97.0%</text><text x="1460" y="266" text-anchor="middle" class="value">97.0%</text>
+<text x="1210" y="510" text-anchor="middle" class="label">Baseline</text><text x="1335" y="510" text-anchor="middle" class="label">Shield</text><text x="1460" y="510" text-anchor="middle" class="label">Calibrated</text>
+<text x="1315" y="548" text-anchor="middle" class="axis">Reached configured horizon without toy collision</text>
+
+<rect x="45" y="605" width="1510" height="65" rx="14" fill="#14283f"/>
+<circle cx="75" cy="637" r="7" fill="#fbbf24"/>
+<text x="95" y="632" class="foot">Interpret cautiously: a single deterministic toy-simulation run is not statistically generalisable evidence or real-world vehicle-safety evidence.</text>
+<text x="95" y="652" class="foot">The proxy is scripted software, not a human participant; feedback-calibrated labels are synthetic. Values reproduced from docs/PILOT_RUN_REPORT.md.</text>
+</svg>
