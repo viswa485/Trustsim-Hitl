@@ -1,6 +1,6 @@
 # TrustSim-HITL
 
-**A research prototype for evaluating human-supervised safety interventions in autonomous mobility simulations.**
+**A reproducible research prototype for studying safety supervision and feedback calibration in a simplified autonomous-mobility simulation.**
 
 [![CI](https://github.com/viswa485/Trustsim-Hitl/actions/workflows/ci.yml/badge.svg)](https://github.com/viswa485/Trustsim-Hitl/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://www.python.org/)
@@ -12,7 +12,7 @@
 
 How do different supervision strategies affect safety-related outcomes and task performance in a controlled autonomous-mobility simulation, and how can structured human corrections be incorporated into subsequent policy calibration?
 
-TrustSim-HITL is designed to grow from a reproducible Python baseline into a simulation-backed research demonstrator. It separates the simulation interface, agent policy, safety supervisor, feedback records and experiment runner so that a CARLA/Unreal or Unity front end can be added without rewriting the evaluation core.
+TrustSim-HITL is designed to grow from a reproducible Python baseline into a simulation-backed research demonstrator. Its current core separates scenario generation, the toy road environment, agent policy, scripted supervisor, feedback calibration and experiment reporting. A CARLA / Unreal / Unity front end may be added later without rewriting the evaluation core.
 
 ## What is implemented now
 
@@ -86,29 +86,19 @@ The current runner reports collision rate, unsafe-step rate, episode completion 
 
 No performance claims should be made until results have been run, inspected and reproduced. The simulation is deliberately simplified and must not be used to infer real-world vehicle safety.
 
+The chart below reproduces the **single documented pilot run** in [PILOT_RUN_REPORT.md](docs/PILOT_RUN_REPORT.md): seed 2026, 100 paired evaluation scenarios per condition, synthetic expert-proxy feedback and no human-subject data.
+
+![Pilot run metrics for collision rate, unsafe-step rate and episode completion across the three prototype conditions](docs/assets/pilot-metrics.svg)
+
+<sub>These descriptive results are not statistically generalisable findings. Collision and unsafe-step values come from the toy model's heuristics; the scripted expert proxy is software, not a human supervisor.</sub>
+
 ## Architecture
 
-```text
-Scenario generator
-       |
-       v
-Road-safety environment ----> Observation / transition log
-       |                                  |
-       v                                  v
-Rule-based policy                  Metric calculation
-       |
-       +----> scripted safety shield (proxy only)
-       |
-       +----> feedback-calibrated policy
-                    ^
-                    |
-          feedback record schema
-          (synthetic now; human later)
+The diagram below reflects the current Python implementation: a seeded evaluation stream is replayed across three matched conditions, while a **separate calibration stream** creates synthetic scripted-proxy feedback for the OLS buffer model.
 
-Experiment runner ---> JSON summary + episode CSV
+![TrustSim-HITL prototype architecture](docs/assets/trustsim-architecture.svg)
 
-Future adapters: Gymnasium / CARLA / ROS 2 / Unreal / Unity / VR
-```
+<sub>Planned integrations—human review, participant studies, CARLA, ROS 2, Unity / Unreal and VR—are deliberately shown as future work, not implemented capabilities.</sub>
 
 ## Open-source ecosystem
 

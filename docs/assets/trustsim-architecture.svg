@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1040" viewBox="0 0 1800 1040" role="img" aria-labelledby="title desc">
+<title id="title">TrustSim-HITL prototype architecture</title>
+<desc id="desc">Architecture map showing paired evaluation scenarios flowing through a simplified road environment and rule-based policy into three experiment conditions and metric outputs. A separate calibration stream produces synthetic scripted-expert feedback for an ordinary least squares calibration model.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#13243a"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arrowMuted" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <style>
+    .h{font:700 42px Inter,Segoe UI,Arial,sans-serif;fill:#f8fafc}
+    .sub{font:400 20px Inter,Segoe UI,Arial,sans-serif;fill:#b6c5d6}
+    .kicker{font:700 15px Inter,Segoe UI,Arial,sans-serif;letter-spacing:2px;fill:#7dd3fc}
+    .ct{font:700 22px Inter,Segoe UI,Arial,sans-serif;fill:#102033}
+    .body{font:400 17px Inter,Segoe UI,Arial,sans-serif;fill:#334155}
+    .small{font:500 14px Inter,Segoe UI,Arial,sans-serif;fill:#64748b}
+    .num{font:700 15px Inter,Segoe UI,Arial,sans-serif;fill:#0f172a}
+    .white{fill:#f8fafc}
+    .arrow{fill:none;stroke:#7dd3fc;stroke-width:3;marker-end:url(#arrow)}
+    .mutedArrow{fill:none;stroke:#94a3b8;stroke-width:2.5;marker-end:url(#arrowMuted)}
+    .card{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5}
+    .pill{fill:#e0f2fe;stroke:#bae6fd}
+  </style>
+</defs>
+<rect width="1800" height="1040" rx="28" fill="url(#bg)"/>
+<rect x="60" y="52" width="9" height="84" rx="4" fill="url(#accent)"/>
+<text x="92" y="91" class="h">TrustSim-HITL · prototype architecture</text>
+<text x="92" y="128" class="sub">A reproducible Python baseline for comparing scripted supervision strategies</text>
+<rect x="1500" y="68" width="230" height="42" rx="21" fill="#123d4c" stroke="#2dd4bf"/>
+<text x="1615" y="95" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#99f6e4">IMPLEMENTED · v0.1.0</text>
+
+<text x="70" y="220" class="kicker">EVALUATION PATH · PAIRED SCENARIOS</text>
+
+<!-- main pipeline cards -->
+<rect x="70" y="260" width="275" height="190" rx="20" class="card"/>
+<rect x="70" y="260" width="275" height="10" rx="5" fill="#38bdf8"/>
+<circle cx="105" cy="307" r="18" fill="#dbeafe"/><text x="105" y="313" text-anchor="middle" class="num">01</text>
+<text x="98" y="354" class="ct">Scenario generator</text>
+<text x="98" y="388" class="body">Seeded evaluation set</text>
+<text x="98" y="417" class="small">100 paired scenarios · seed 2026*</text>
+
+<rect x="410" y="260" width="285" height="190" rx="20" class="card"/>
+<rect x="410" y="260" width="285" height="10" rx="5" fill="#38bdf8"/>
+<circle cx="445" cy="307" r="18" fill="#dbeafe"/><text x="445" y="313" text-anchor="middle" class="num">02</text>
+<text x="438" y="354" class="ct">Road safety environment</text>
+<text x="438" y="388" class="body">Longitudinal toy model</text>
+<text x="438" y="417" class="small">Gap · speed · friction · visibility</text>
+
+<rect x="760" y="260" width="285" height="190" rx="20" class="card"/>
+<rect x="760" y="260" width="285" height="10" rx="5" fill="#38bdf8"/>
+<circle cx="795" cy="307" r="18" fill="#dbeafe"/><text x="795" y="313" text-anchor="middle" class="num">03</text>
+<text x="788" y="354" class="ct">Rule-based policy</text>
+<text x="788" y="388" class="body">Proposes a driving action</text>
+<text x="788" y="417" class="small">Accelerate · coast · brake</text>
+
+<path d="M345 355 H400" class="arrow"/>
+<path d="M695 355 H750" class="arrow"/>
+<path d="M1045 355 H1090" class="arrow"/>
+
+<!-- condition group -->
+<rect x="1100" y="220" width="395" height="465" rx="22" fill="#eaf4fb" stroke="#7dd3fc" stroke-width="2"/>
+<text x="1130" y="265" class="ct">Three matched conditions</text>
+<text x="1130" y="292" class="small">Same evaluation scenarios in each condition</text>
+<rect x="1128" y="320" width="338" height="88" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+<circle cx="1160" cy="364" r="18" fill="#dbeafe"/><text x="1160" y="370" text-anchor="middle" class="num">A</text>
+<text x="1192" y="358" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#102033">Autonomous baseline</text>
+<text x="1192" y="384" class="small">Rule-based policy only</text>
+
+<rect x="1128" y="427" width="338" height="88" rx="14" fill="#ffffff" stroke="#99f6e4"/>
+<circle cx="1160" cy="471" r="18" fill="#ccfbf1"/><text x="1160" y="477" text-anchor="middle" class="num">B</text>
+<text x="1192" y="465" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#102033">Scripted safety shield</text>
+<text x="1192" y="491" class="small">Software proxy may override action</text>
+
+<rect x="1128" y="534" width="338" height="112" rx="14" fill="#ffffff" stroke="#fcd34d"/>
+<circle cx="1160" cy="590" r="18" fill="#fef3c7"/><text x="1160" y="596" text-anchor="middle" class="num">C</text>
+<text x="1192" y="578" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#102033">Feedback-calibrated</text>
+<text x="1192" y="604" class="small">OLS buffer model fitted to proxy labels</text>
+<text x="1192" y="626" class="small">Synthetic feedback · not human data</text>
+
+<!-- metrics output -->
+<path d="M1495 455 H1530" class="arrow"/>
+<rect x="1540" y="310" width="205" height="290" rx="20" class="card"/>
+<rect x="1540" y="310" width="205" height="10" rx="5" fill="#2dd4bf"/>
+<text x="1565" y="365" class="ct">Metrics</text>
+<text x="1565" y="397" class="body">Collision rate</text>
+<text x="1565" y="427" class="body">Unsafe-step rate</text>
+<text x="1565" y="457" class="body">Completion rate</text>
+<text x="1565" y="487" class="body">Speed · braking</text>
+<text x="1565" y="517" class="body">Overrides · return</text>
+<rect x="1565" y="542" width="155" height="35" rx="10" class="pill"/>
+<text x="1642" y="565" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#075985">JSON + episode CSV</text>
+
+<!-- calibration path -->
+<text x="70" y="755" class="kicker">SEPARATE CALIBRATION PATH · SYNTHETIC PROXY FEEDBACK</text>
+<rect x="410" y="790" width="285" height="145" rx="18" class="card"/>
+<rect x="410" y="790" width="285" height="8" rx="4" fill="#fbbf24"/>
+<text x="438" y="842" class="ct">Calibration scenarios</text>
+<text x="438" y="878" class="body">Independent seed stream</text>
+<text x="438" y="907" class="small">seed + 100,003</text>
+
+<rect x="760" y="790" width="285" height="145" rx="18" class="card"/>
+<rect x="760" y="790" width="285" height="8" rx="4" fill="#fbbf24"/>
+<text x="788" y="842" class="ct">Scripted expert proxy</text>
+<text x="788" y="878" class="body">Deterministic intervention rule</text>
+<text x="788" y="907" class="small">Produces synthetic correction labels</text>
+
+<rect x="1100" y="790" width="395" height="145" rx="18" class="card"/>
+<rect x="1100" y="790" width="395" height="8" rx="4" fill="#fbbf24"/>
+<text x="1130" y="842" class="ct">OLS calibration model</text>
+<text x="1130" y="878" class="body">Fits a recommended safety-buffer estimate</text>
+<text x="1130" y="907" class="small">Feeds condition C above · not a learned human preference model</text>
+
+<path d="M695 862 H750" class="mutedArrow"/>
+<path d="M1045 862 H1090" class="mutedArrow"/>
+<path d="M1300 790 V755 H1300 V655" class="mutedArrow"/>
+
+<rect x="70" y="970" width="1675" height="42" rx="12" fill="#172f47" stroke="#45627e"/>
+<text x="95" y="997" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#e2e8f0">Boundary:</text>
+<text x="190" y="997" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" fill="#cbd5e1">Human review UI, participant studies, CARLA, ROS 2, Unity / Unreal and VR are planned integrations—not connected in v0.1.0.</text>
+<text x="70" y="1018" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">* The diagram's seed/episode annotation describes the documented pilot configuration; the CLI supports other episode counts and seeds.</text>
+</svg>
